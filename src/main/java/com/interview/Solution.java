@@ -1,10 +1,46 @@
 package com.interview;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
+import java.util.*;
 
 public class Solution {
+
+
+    public int evaluate(List<String> tokens) {
+        Deque<Integer> stack = new ArrayDeque<>();
+        List<String> operators = List.of("+", "-", "*", "/");
+
+        for (String token : tokens ){
+            if (operators.contains(token)){
+                Integer secondParam = stack.pop();
+                Integer firstParam = stack.pop();
+                stack.push(evaluateOperation(firstParam, secondParam, token));
+            } else {
+                try {
+                    stack.push(Integer.valueOf(token));
+                } catch (NumberFormatException e){
+                    throw new IllegalArgumentException("error");
+                }
+            }
+        }
+        return stack.pop();
+    }
+
+    Integer evaluateOperation(Integer firstParam, Integer secondParam, String operator) {
+
+        switch (operator) {
+            case "+":
+                return firstParam + secondParam;
+            case "-":
+                return  firstParam - secondParam;
+            case "/":
+                return  firstParam / secondParam;
+            case "*":
+                return  firstParam * secondParam;
+            default:
+                throw new IllegalArgumentException("something wrong");
+        }
+    }
+
 
     // Example: Two Sum using Java 21 features
     // public int[] twoSum(int[] nums, int target) {
@@ -50,6 +86,10 @@ public class Solution {
 
     public String deleteValue(String key){
         // set(key, value);
-        return memory.remove(key);
+        try {
+            return memory.remove(key);
+        } catch (Exception e){
+            throw new IllegalArgumentException();
+        }
     }
 }
