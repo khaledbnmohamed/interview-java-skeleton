@@ -1,9 +1,6 @@
 # Gradle
 .gradle/
 build/
-gradle/
-gradlew
-gradlew.bat
 
 # IDE
 .idea/
@@ -16,4 +13,5 @@ gradlew.bat
 # Java
 *.class
 *.jar
+!gradle/wrapper/gradle-wrapper.jar
 *.log

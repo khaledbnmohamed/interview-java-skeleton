@@ -10,31 +10,41 @@ class SolutionTest {
 
     @Test
     @DisplayName("Two Sum - basic case")
-    void twoSum_basicCase() {
-        var result = solution.twoSum(new int[]{2, 7, 11, 15}, 9);
-        assertArrayEquals(new int[]{0, 1}, result);
+    void setValueInMemory() {
+        var result = solution.setValueInMemory("1", "test");
+        assertEquals("test", result);
     }
 
-    @Test
-    @DisplayName("Two Sum - no solution")
-    void twoSum_noSolution() {
-        var result = solution.twoSum(new int[]{1, 2, 3}, 10);
-        assertArrayEquals(new int[]{}, result);
-    }
 
     @Test
-    @DisplayName("Record works correctly")
-    void record_worksCorrectly() {
-        var pair = new Solution.Pair<>("key", 42);
-        assertEquals("key", pair.key());
-        assertEquals(42, pair.value());
+    @DisplayName("Two Sum - basic case")
+    void overRideValue() {
+        solution.setValueInMemory("1", "khaled");
+        var result1 = solution.getValue("1");
+        assertEquals("khaled", result1);
+        solution.setValueInMemory("1", "test");
+        var result = solution.getValue("1");
+        assertEquals("test", result);
+
     }
 
+
+
     @Test
-    @DisplayName("List.of creates immutable list")
-    void listOf_createsImmutableList() {
-        var items = solution.getDefaultItems();
-        assertEquals(3, items.size());
-        assertThrows(UnsupportedOperationException.class, () -> items.add("new"));
+    void getValueFromMemory() {
+        solution.setValueInMemory("1", "khaled");
+        var result = solution.getValue("1");
+        assertEquals("khaled", result);
     }
+
+
+
+    @Test
+    void deleteValueFromMemory() {
+        solution.setValueInMemory("1", "khaled");
+        solution.deleteValue("1");
+        var result = solution.getValue("1");
+        assertNull(result);
+    }
+
 }
