@@ -38,7 +38,14 @@ public class Solution {
 
     public String getValue(String key){
         // set(key, value);
-        return memory.get(key);
+        try {
+
+            String result = memory.get(key);
+            return memory.get(key);
+        } catch (Exception e){
+            throw new IllegalArgumentException();
+        }
+
     }
 
     public String deleteValue(String key){

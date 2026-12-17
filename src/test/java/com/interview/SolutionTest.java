@@ -29,6 +29,28 @@ class SolutionTest {
     }
 
 
+    @Test
+    @DisplayName("Two Sum - basic case")
+    void coupleOfInsertions() {
+        solution.setValueInMemory("1", "khaled");
+        var result1 = solution.getValue("1");
+        assertEquals("khaled", result1);
+        solution.setValueInMemory("2", "test");
+        assertEquals("khaled", solution.getValue("1"));
+        assertEquals("test", solution.getValue("2"));
+
+    }
+
+//    @Test
+//    @DisplayName("Two Sum - basic case")
+//    void fidningaNonFoundKey() {
+//        solution.setValueInMemory("1", "khaled");
+//        assertThrows(IllegalArgumentException.class, () -> solution.getValue("any"));
+//
+//    }
+
+
+
 
     @Test
     void getValueFromMemory() {
