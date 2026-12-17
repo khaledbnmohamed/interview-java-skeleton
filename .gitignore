@@ -1,8 +1,19 @@
-target/
+# Gradle
+.gradle/
+build/
+gradle/
+gradlew
+gradlew.bat
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+
+# Java
 *.class
 *.jar
 *.log
-.idea/
-*.iml
-.DS_Store
-.vscode/
