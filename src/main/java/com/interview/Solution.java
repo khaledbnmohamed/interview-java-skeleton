@@ -4,99 +4,62 @@ import java.util.*;
 
 public class Solution {
 
+    // 4 requiremets
+    // +, - , * , / -> else throw Illegal
+    // input 1 string
+    // reverse Reverse Polish notation
 
-    public int evaluate(List<String> tokens) {
-        Deque<Integer> stack = new ArrayDeque<>();
-        List<String> operators = List.of("+", "-", "*", "/");
+    // 3 − 4 + 5 becomes 3 4 − 5 +  -> 4
+    // 3,4------4,3-> 3-4 => -1->pushed? , stackpop2 (operator) stackpop1 -> stack.push(result)
+    // -1,5+ ->() -1+5 = 4 ?
+    // inputs, limitation, requir4, input is a single string, output 1 int
+    // empty string -> throw error
+    //
 
-//        if (tokens.size() == 1){
-//            return tok
-//        }
+    public int evaluate(String tokens) {
+//        ["5", "3", "-"]
+        Deque<Integer> stack= new ArrayDeque<>();
 
-        for (String token : tokens ){
-            if (operators.contains(token)){
+        char[] tokensChars = tokens.toCharArray();
+        ArrayList<String> tokensList = new ArrayList<>();
+        for ( int i=0 ; i < tokensChars.length ; i++ ) {
+            tokensList.add(String.valueOf(tokensChars[i]));
+        }
+
+        List<String> operations = List.of("+", "-", "*", "/");
+        for ( String token : tokensList ){
+            if(operations.contains(token)){
                 Integer secondParam = stack.pop();
                 Integer firstParam = stack.pop();
-                stack.push(evaluateOperation(firstParam, secondParam, token));
+                stack.push(evalauteOperation(firstParam, secondParam, token));
+
             } else {
                 try {
                     stack.push(Integer.valueOf(token));
-                } catch (NumberFormatException e){
+                } catch (NumberFormatException e) {
                     throw new IllegalArgumentException("error");
                 }
             }
         }
-        if (stack.size() != 1) {
-            throw new IllegalArgumentException("error");
+        if(stack.size() != 1 ){
+            throw new IllegalArgumentException("Wrong input");
         }
         return stack.pop();
+
     }
 
-    Integer evaluateOperation(Integer firstParam, Integer secondParam, String operator) {
-
-        switch (operator) {
+    Integer evalauteOperation(Integer firstParam, Integer secondParam, String operator) {
+        switch (operator){
             case "+":
                 return firstParam + secondParam;
             case "-":
-                return  firstParam - secondParam;
-            case "/":
-                return  firstParam / secondParam;
+                return firstParam - secondParam;
             case "*":
-                return  firstParam * secondParam;
+                return firstParam * secondParam;
+            case "/":
+                return firstParam / secondParam;
             default:
-                throw new IllegalArgumentException("something wrong");
-        }
-    }
-
-
-    // Example: Two Sum using Java 21 features
-    // public int[] twoSum(int[] nums, int target) {
-    //     var map = new java.util.HashMap<Integer, Integer>();
-    //     for (int i = 0; i < nums.length; i++) {
-    //         var complement = target - nums[i];
-    //         if (map.containsKey(complement)) {
-    //             return new int[]{map.get(complement), i};
-    //         }
-    //         map.put(nums[i], i);
-    //     }
-    //     return new int[]{};
-    // }
-
-    // // Example record (Java 16+)
-    // public record Pair<K, V>(K key, V value) {}
-
-    // // Example using List.of()
-    // public List<String> getDefaultItems() {
-    //     return List.of("item1", "item2", "item3");
-    // }
-
-    public HashMap<String, String> memory = new HashMap<>();
-
-    public String setValueInMemory(String key, String value){
-        // set(key, value);
-        memory.put(key, value);
-        return value;
-    }
-
-
-    public String getValue(String key){
-        // set(key, value);
-        try {
-
-            String result = memory.get(key);
-            return memory.get(key);
-        } catch (Exception e){
-            throw new IllegalArgumentException();
-        }
-
-    }
-
-    public String deleteValue(String key){
-        // set(key, value);
-        try {
-            return memory.remove(key);
-        } catch (Exception e){
-            throw new IllegalArgumentException();
+                throw new IllegalArgumentException("Wrong Input");
         }
     }
 }

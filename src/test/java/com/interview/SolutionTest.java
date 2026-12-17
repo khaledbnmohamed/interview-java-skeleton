@@ -12,58 +12,47 @@ class SolutionTest {
     private final Solution solution = new Solution();
 
     @Test
-    @DisplayName("Two Sum - basic case")
-    void setValueInMemory() {
-        var result = solution.evaluate(List.of("5", "4", "-","10", "+"));
-        assertEquals(11, result);
+    void testPlusOperation() {
+        var result = solution.evaluate("53-");
+        assertEquals(2, result);
     }
 
     @Test
-    @DisplayName("Two Sum - basic case")
-    void array1() {
-        var result = solution.evaluate(List.of("5"));
+    void testPlusOperationAndMinus() {
+        var result = solution.evaluate("53-5+");
+        assertEquals(7, result);
+    }
+
+    @Test
+    void iLLegalParams() {
+        assertThrows(IllegalArgumentException.class, () -> solution.evaluate("53#"));
+    }
+
+    @Test
+    void onlySymbols() {
+        assertThrows(IllegalArgumentException.class, () -> solution.evaluate("***"));
+    }
+
+    @Test
+    void testOneItem() {
+        var result = solution.evaluate("5");
         assertEquals(5, result);
     }
 
-    @Test
-    @DisplayName("Two Sum - basic case")
-    void array3() {
-        assertThrows(IllegalArgumentException.class, ()-> solution.evaluate(List.of("hi")));
 
+    @Test
+    void testWrongItem() {
+        assertThrows(IllegalArgumentException.class, () -> solution.evaluate("khaled"));
     }
 
     @Test
-    @DisplayName("Two Sum - basic case")
-    void array2() {
-        assertThrows(IllegalArgumentException.class, ()-> solution.evaluate(List.of("5", "10")));
+    void testEmptyString() {
+        assertThrows(IllegalArgumentException.class, () -> solution.evaluate(""));
     }
 
-
-
 //    @Test
-//    @DisplayName("Two Sum - basic case")
-//    void overRideValue() {
-//        solution.setValueInMemory("1", "khaled");
-//        var result1 = solution.getValue("1");
-//        assertEquals("khaled", result1);
-//        solution.setValueInMemory("1", "test");
-//        var result = solution.getValue("1");
-//        assertEquals("test", result);
-//
+//    void WrongInput() {
+//        var result = solution.evaluate("53");
+//        assertEquals(7, result);
 //    }
-
-
-//    @Test
-//    @DisplayName("Two Sum - basic case")
-//    void coupleOfInsertions() {
-//        solution.setValueInMemory("1", "khaled");
-//        var result1 = solution.getValue("1");
-//        assertEquals("khaled", result1);
-//        solution.setValueInMemory("2", "test");
-//        assertEquals("khaled", solution.getValue("1"));
-//        assertEquals("test", solution.getValue("2"));
-//
-//    }
-
-
 }
