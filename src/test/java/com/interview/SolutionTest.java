@@ -18,6 +18,27 @@ class SolutionTest {
         assertEquals(11, result);
     }
 
+    @Test
+    @DisplayName("Two Sum - basic case")
+    void array1() {
+        var result = solution.evaluate(List.of("5"));
+        assertEquals(5, result);
+    }
+
+    @Test
+    @DisplayName("Two Sum - basic case")
+    void array3() {
+        assertThrows(IllegalArgumentException.class, ()-> solution.evaluate(List.of("hi")));
+
+    }
+
+    @Test
+    @DisplayName("Two Sum - basic case")
+    void array2() {
+        assertThrows(IllegalArgumentException.class, ()-> solution.evaluate(List.of("5", "10")));
+    }
+
+
 
 //    @Test
 //    @DisplayName("Two Sum - basic case")

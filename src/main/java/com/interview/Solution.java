@@ -9,6 +9,10 @@ public class Solution {
         Deque<Integer> stack = new ArrayDeque<>();
         List<String> operators = List.of("+", "-", "*", "/");
 
+//        if (tokens.size() == 1){
+//            return tok
+//        }
+
         for (String token : tokens ){
             if (operators.contains(token)){
                 Integer secondParam = stack.pop();
@@ -21,6 +25,9 @@ public class Solution {
                     throw new IllegalArgumentException("error");
                 }
             }
+        }
+        if (stack.size() != 1) {
+            throw new IllegalArgumentException("error");
         }
         return stack.pop();
     }
